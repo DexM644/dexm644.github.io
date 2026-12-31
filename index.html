@@ -217,7 +217,56 @@ function queueIntro(e){
  button.textContent='Açılıyor…'
 }
 document.addEventListener('click',queueIntro)
-</script><dialog open id=intro aria-label="DexMCam.com karşılama"><div id=startupError hidden>Sayfa yüklenemedi. <a href="">Tekrar dene</a></div><button id=skip>Atla →</button><main><div class=iris aria-hidden=true></div><div class="scan" aria-hidden="true"></div><small>DexMCam.com / 23</small><div id=orbit tabindex=0 aria-label="Logoyu sürükle veya ok tuşlarıyla çevir"><strong aria-label="DexM"><span aria-hidden="true" style="--z:-10.0px;--t:hsl(0 0% 74.0%)">DexM</span><span aria-hidden="true" style="--z:-8.0px;--t:hsl(0 0% 67.2%)">DexM</span><span aria-hidden="true" style="--z:-6.0px;--t:hsl(0 0% 60.4%)">DexM</span><span aria-hidden="true" style="--z:-4.0px;--t:hsl(0 0% 53.6%)">DexM</span><span aria-hidden="true" style="--z:-2.0px;--t:hsl(0 0% 46.8%)">DexM</span><span aria-hidden="true" style="--z:0.0px;--t:hsl(0 0% 40.0%)">DexM</span><span aria-hidden="true" style="--z:2.0px;--t:hsl(0 0% 46.8%)">DexM</span><span aria-hidden="true" style="--z:4.0px;--t:hsl(0 0% 53.6%)">DexM</span><span aria-hidden="true" style="--z:6.0px;--t:hsl(0 0% 60.4%)">DexM</span><span aria-hidden="true" style="--z:8.0px;--t:hsl(0 0% 67.2%)">DexM</span><span aria-hidden="true" style="--z:10.0px;--t:hsl(0 0% 74.0%)">DexM</span></strong><div class=light21 aria-hidden=true></div><div id=sweep17></div></div><div class=city17>İSTANBUL　/　İZMİR</div><div id=track17><i></i></div><div class=actions17><div class=hint>Çevirmek için sürükle</div><button id=resetLogo>↻ Otomatik dönüş</button><button id=enter class=go>Kameralara gir →</button><button id=direct>Şehir seç</button></div></main></dialog><dialog id=side aria-labelledby=menutitle><div class=row><strong id=menutitle>Menü</strong><button id=exitMenu aria-label="Kapat">×</button></div><div id=dash><div><b id=total></b><small>Kamera</small></div><div><b id=checked19></b><small>Doğrulanan</small></div><div><b id=saved19></b><small>Favori</small></div></div><div class=bar><button id=mapBtn>Harita</button><button id=trafficBtn>Trafik</button><button id=random>Karıştır</button><button id=share>Paylaş ↗</button></div><button id=findcam class=go>Görüntü veren yayın bul</button><h3>Çoklu izleme</h3><div class="bar many"><button id=two>2 ekran</button><button id=four>4 ekran</button><button id=six>6 ekran</button></div><p id=weather></p><details id=prefs><summary>Görünüm ve tasarruf</summary>
+</script><style>
+#health24{background:linear-gradient(118deg,#15151c,#0e0e13);border:1px solid #2b2b35;border-radius:14px;padding:15px;margin:12px 0 15px}
+#health24 .top24,#health24 .values{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#source24{color:#bdbcc8;font:12px ui-monospace,monospace}
+#health24 #scan24{padding:9px 13px;font-size:13px;width:auto;border-radius:9px;color:#07070a;background:var(--ink);border:0}
+#health24 .values{margin-top:13px;align-items:flex-start}
+.values div{flex:1;min-width:0;display:grid;gap:3px}
+.values b{font:600 24px/1.1 system-ui;font-variant-numeric:tabular-nums}
+.values span{font-size:12px;color:#bbbcc6}
+#live24,#cams .ok{color:#6de1ac}#photo24,#cams .pic24{color:#f1c479}#failed24,#cams .bad{color:#fc959e}#unknown24{color:#b2b3c2}
+#health24 progress{width:100%;height:6px;accent-color:var(--ink)}
+#health24 #progress{font:12px/1.45 system-ui;color:#cacbd4;margin:10px 0 0}
+#health24 [hidden],#archive24[hidden]{display:none!important}
+#archive24{margin-bottom:12px;color:#ccc;font-size:14px}
+#archive24 summary{cursor:pointer;padding:8px 0}
+#archive24 article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+#archive24 figure{margin:0;padding:6px;background:#15151c;border-radius:10px}
+#archive24 img{width:100%;border-radius:7px;aspect-ratio:16/9;object-fit:cover}
+#archive24 figcaption{font-size:13px;padding:5px}
+#archive24 p{font-size:12px}
+#cams .pic24:before{background:#f1c479}
+#cams button{transition:background-color .16s,border-color .16s;overflow:hidden}
+#cams button:active{background:#211d2f}
+#cams button:has(.placeholder){border-radius:12px}
+#cams button .grab{font-size:15px;color:#868291}
+#cams button small{letter-spacing:0;font-size:12px}
+#side{background:#0e0e13!important}
+#side #dash{background:#17171f;border-radius:10px}
+#side .bar button,#side #exitMenu{border-radius:10px;background:#18181e;border-color:#303039}
+#side .bar button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#side .bar button:disabled{opacity:.42}
+#side #menutitle{font-size:22px;letter-spacing:-.6px}
+#side #events{overflow-wrap:anywhere;font-size:12px}
+#side #errors{max-height:280px;overflow:auto}
+#side #net{white-space:normal}
+#side #prefs label{font-size:14px}
+#side #prefs select{margin-top:6px}
+#side #dash div{min-width:0}
+body.oled #health24,body.oled #side{background:black!important}
+@media(prefers-reduced-motion:no-preference){body:not(.fast):not(.eco) dialog#side[open]{animation:drawer24 .19s ease-out!important}}
+@keyframes drawer24{from{transform:translateX(24px)}to{transform:translateX(0)}}
+@media(max-width:365px){#health24{padding:11px}.values span{font-size:10px}#source24{font-size:10px}#health24 #scan24{font-size:12px;padding:9px}}
+</style>
+<style>
+#health24 .values span{margin:0;letter-spacing:0}#health24 .values div{gap:4px}
+#cams button:is(:has(.placeholder),:has(img:not([src]))):before{content:"";background:var(--ink);width:13px;height:15px;left:23px;clip-path:polygon(0 0,100% 50%,0 100%);border-radius:0}
+#health24 #source24{margin:0;letter-spacing:0}
+#archive24 summary{color:#bbbcc8;font-size:13px}
+#health24 .values{margin-top:10px}
+</style><dialog open id=intro aria-label="DexMCam.com karşılama"><div id=startupError hidden>Sayfa yüklenemedi. <a href="">Tekrar dene</a></div><button id=skip>Atla →</button><main><div class=iris aria-hidden=true></div><div class="scan" aria-hidden="true"></div><small>DexMCam.com / 24</small><div id=orbit tabindex=0 aria-label="Logoyu sürükle veya ok tuşlarıyla çevir"><strong aria-label="DexM"><span aria-hidden="true" style="--z:-10.0px;--t:hsl(0 0% 74.0%)">DexM</span><span aria-hidden="true" style="--z:-8.0px;--t:hsl(0 0% 67.2%)">DexM</span><span aria-hidden="true" style="--z:-6.0px;--t:hsl(0 0% 60.4%)">DexM</span><span aria-hidden="true" style="--z:-4.0px;--t:hsl(0 0% 53.6%)">DexM</span><span aria-hidden="true" style="--z:-2.0px;--t:hsl(0 0% 46.8%)">DexM</span><span aria-hidden="true" style="--z:0.0px;--t:hsl(0 0% 40.0%)">DexM</span><span aria-hidden="true" style="--z:2.0px;--t:hsl(0 0% 46.8%)">DexM</span><span aria-hidden="true" style="--z:4.0px;--t:hsl(0 0% 53.6%)">DexM</span><span aria-hidden="true" style="--z:6.0px;--t:hsl(0 0% 60.4%)">DexM</span><span aria-hidden="true" style="--z:8.0px;--t:hsl(0 0% 67.2%)">DexM</span><span aria-hidden="true" style="--z:10.0px;--t:hsl(0 0% 74.0%)">DexM</span></strong><div class=light21 aria-hidden=true></div><div id=sweep17></div></div><div class=city17>İSTANBUL　/　İZMİR</div><div id=track17><i></i></div><div class=actions17><div class=hint>Çevirmek için sürükle</div><button id=resetLogo>↻ Otomatik dönüş</button><button id=enter class=go>Kameralara gir →</button><button id=direct>Şehir seç</button></div></main></dialog><dialog id=side aria-labelledby=menutitle><div class=row><strong id=menutitle>Menü</strong><button id=exitMenu aria-label="Kapat">×</button></div><div id=dash><div><b id=total></b><small>Kamera</small></div><div><b id=checked19></b><small>Doğrulanan</small></div><div><b id=saved19></b><small>Favori</small></div></div><div class=bar><button id=mapBtn>Harita</button><button id=trafficBtn>Trafik</button><button id=random>Karıştır</button><button id=share>Paylaş ↗</button></div><button id=findcam class=go>Görüntü veren yayın bul</button><h3>Çoklu izleme</h3><div class="bar many"><button id=two>2 ekran</button><button id=four>4 ekran</button><button id=six>6 ekran</button></div><p id=weather></p><details id=prefs><summary>Görünüm ve tasarruf</summary>
 <label>Vurgu rengi <select id=tint><option value="#b69aff">Lavanta</option><option value="#ffffff">Beyaz</option><option value="#c3a4ff">Mor</option><option value="#79ceff">Buz mavisi</option><option value="#74efbc">Nane</option></select></label>
 <label>Özel renk <input id=custom type=color value="#b69aff"></label>
 <label>Panel opaklığı <input type=range id=opacity19 min=65 max=100 value=97></label><label>Köşe yuvarlaklığı <input type=range id=curve min=0 max=22 value=7></label>
@@ -225,14 +274,16 @@ document.addEventListener('click',queueIntro)
 <label><input type=checkbox id=dataLite> Düşük internet kullanımı</label>
 <label><input type=checkbox id=battery> Pil tasarrufu</label>
 <small>Tasarrufta önizlemeler durur. Uygun yayınlarda düşük kalite veya aralıklı fotoğraf kullanılır. Pil modu ayrıca hareketleri ve hava durumu yenilemeyi kapatır.</small>
-<button id=install hidden>Ana ekrana ekle</button></details><details><summary>Yayın bilgileri</summary><span id=net></span><p id=hint></p><p id=source></p></details><details id=errors><summary>Hata kayıtları</summary><ol id=events></ol><button id=clear19>Temizle</button></details><footer><details><summary>Android ana ekranına ekle</summary><p>Chrome menüsünden Ana ekrana ekle seçeneğini kullan. Cihazına göre Yükle veya Kısayol oluştur seçeneği görünür.</p></details><details><summary>iPhone ana ekranına ekle</summary><p>Safari’de Paylaş → Ana Ekrana Ekle → Ekle yolunu izle. Görünüyorsa Web Uygulaması Olarak Aç seçeneğini etkinleştir.</p></details></footer></dialog><header><button id=home>DexMCam</button><button id=menu19 aria-label="Menü" aria-haspopup=dialog>☰</button></header><section><div id=cities><button id=izmir>İzmir</button><button id=istanbul>İstanbul</button></div><div id=search22><input type=search id=query placeholder="Kamera ara" aria-label="Kamera ara"><select id=district aria-label="İlçe"><option value="">Tüm ilçeler</option></select></div><div id=tabs22><button id=all22>Tümü</button><button id=favs>Favoriler</button><button id=recent>Son izlenenler</button></div><p id=shared role=status></p><button id=mapClose hidden>Haritayı kapat ×</button><div id=geo hidden><div id=map></div><p id=mapNote></p></div><div id=traffic hidden></div><div id=local><p id=count aria-live=polite></p><button id=only aria-pressed=false>Sadece çalışanlar</button><button id=again hidden>Yeniden kontrol et</button><p id=progress hidden></p><div id=probeBox></div><div id=cams></div></div><dialog id=viewer aria-labelledby=titleCam><div class=row><span class=handle>⠿</span><small id=place></small><button id=closeCam>Kapat ×</button></div><h2 id=titleCam></h2><div id=screen></div><button id=cinema>Sinema modu</button><p role=status id=state></p><div class=row><button id=prev aria-label="Önceki kamera">←</button><button id=retry class=go>Yenile</button><button id=next aria-label="Sonraki kamera">→</button></div><button id=unmute hidden>Sesi aç</button><div class=bar><button id=star>☆ Kaydet</button><button id=send>Paylaş</button><button id=full>Tam ekran</button></div><details><summary>Oynatıcı ayarları</summary><select id=mode aria-label="Yayın modu"><option value="auto">Otomatik · canlı ve yedek</option><option value="live">Canlı · kaynak çözünürlüğü</option><option value="slow">Tasarruf · 20 sn aralıkla fotoğraf</option></select><label class=scale>Yakınlaştır<input id=scale type=range min=1 max=4 step=.05 value=1><output id=scaleOut>1×</output></label><select id=quality aria-label="Yayın kalitesi" hidden></select><button id=cycle>15 sn ↻</button><div id=metrics></div><button id=zoom>Görüntüyü büyüt</button></details><p id=audioNote>Bu yayında ses kanalı yok.</p><audio id=sound hidden controls preload="none"></audio></dialog><dialog id=wall><div class=row><span class=handle>⠿</span><strong>Çoklu izleme</strong><button id=wallClose>Kapat ×</button></div><p>Her ekran için bir kamera seç. Mobil veri kullanımı artabilir.</p><div id=panes></div></dialog></section><script>document.addEventListener('DOMContentLoaded',()=>{
+<button id=install hidden>Ana ekrana ekle</button></details><details><summary>Yayın bilgileri</summary><span id=net></span><p id=hint></p><p id=source></p></details><details id=errors><summary>Hata kayıtları</summary><ol id=events></ol><button id=clear19>Temizle</button></details><footer><details><summary>Android ana ekranına ekle</summary><p>Chrome menüsünden Ana ekrana ekle seçeneğini kullan. Cihazına göre Yükle veya Kısayol oluştur seçeneği görünür.</p></details><details><summary>iPhone ana ekranına ekle</summary><p>Safari’de Paylaş → Ana Ekrana Ekle → Ekle yolunu izle. Görünüyorsa Web Uygulaması Olarak Aç seçeneğini etkinleştir.</p></details></footer></dialog><header><button id=home>DexMCam</button><button id=menu19 aria-label="Menü" aria-haspopup=dialog>☰</button></header><section><div id=cities><button id=izmir>İzmir</button><button id=istanbul>İstanbul</button></div><div id=search22><input type=search id=query placeholder="Kamera ara" aria-label="Kamera ara"><select id=district aria-label="İlçe"><option value="">Tüm ilçeler</option></select></div><div id=tabs22><button id=all22>Tümü</button><button id=favs>Favoriler</button><button id=recent>Son izlenenler</button></div><div id=health24><div class=top24><span id=source24></span><button id=scan24>Yayınları kontrol et</button></div><div class=values><div><b id=live24>0</b><span>Akış</span></div><div><b id=photo24>0</b><span>Görüntü</span></div><div><b id=failed24>0</b><span>Açılmadı</span></div><div><b id=unknown24>0</b><span>Bekleyen</span></div></div><progress id=meter24 hidden aria-label="Kontrol"></progress><p id=progress hidden role=status></p></div>
+<details hidden id=archive24><summary>İzmir fotoğrafları · Canlı değil</summary><p>Webcam Galore · Çekim tarihi bilinmiyor. Görüntüler eski olabilir.</p><article></article></details>
+<p id=shared role=status></p><button id=mapClose hidden>Haritayı kapat ×</button><div id=geo hidden><div id=map></div><p id=mapNote></p></div><div id=traffic hidden></div><div id=local><p id=count aria-live=polite></p><button id=only aria-pressed=false>Sadece çalışanlar</button><div id=probeBox></div><div id=cams></div></div><dialog id=viewer aria-labelledby=titleCam><div class=row><span class=handle>⠿</span><small id=place></small><button id=closeCam>Kapat ×</button></div><h2 id=titleCam></h2><div id=screen></div><button id=cinema>Sinema modu</button><p role=status id=state></p><div class=row><button id=prev aria-label="Önceki kamera">←</button><button id=retry class=go>Yenile</button><button id=next aria-label="Sonraki kamera">→</button></div><button id=unmute hidden>Sesi aç</button><div class=bar><button id=star>☆ Kaydet</button><button id=send>Paylaş</button><button id=full>Tam ekran</button></div><details><summary>Oynatıcı ayarları</summary><select id=mode aria-label="Yayın modu"><option value="auto">Otomatik · canlı ve yedek</option><option value="live">Canlı · kaynak çözünürlüğü</option><option value="slow">Tasarruf · 20 sn aralıkla fotoğraf</option></select><label class=scale>Yakınlaştır<input id=scale type=range min=1 max=4 step=.05 value=1><output id=scaleOut>1×</output></label><select id=quality aria-label="Yayın kalitesi" hidden></select><button id=cycle>15 sn ↻</button><div id=metrics></div><button id=zoom>Görüntüyü büyüt</button></details><p id=audioNote>Bu yayında ses kanalı yok.</p><audio id=sound hidden controls preload="none"></audio></dialog><dialog id=wall><div class=row><span class=handle>⠿</span><strong>Çoklu izleme</strong><button id=wallClose>Kapat ×</button></div><p>Her ekran için bir kamera seç. Mobil veri kullanımı artabilir.</p><div id=panes></div></dialog></section><script>document.addEventListener('DOMContentLoaded',()=>{
 const $=id=>document.getElementById(id)
 const ist=[["İstanbul", "TAKSİM MEYDAN", "https://kamerayayin.ibb.istanbul/turistikcam/taksim.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/695ccacf0c2f4-6932.jpg"], ["İstanbul", "BEYAZIT MEYDANI", "https://kamerayayin.ibb.istanbul/turistikcam/beyazitmeydan.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f718e9ad3b-3662.jpg"], ["İstanbul", "BÜYÜK ÇAMLICA", "https://kamerayayin.ibb.istanbul/turistikcam/buyukcamlica.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f7360ebb7a-481.jpg"], ["İstanbul", "DRAGOS", "https://kamerayayin.ibb.istanbul/turistikcam/dragos.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f770e373de-6405.jpg"], ["İstanbul", "EMİNÖNÜ", "https://kamerayayin.ibb.istanbul/turistikcam/eminonu.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f7817bdf44-7666.jpg"], ["İstanbul", "EMİRGAN", "https://kamerayayin.ibb.istanbul/turistikcam/emirgan.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/695ccccb7d457-3590.jpg"], ["İstanbul", "KIZ KULESİ", "https://kamerayayin.ibb.istanbul/turistikcam/kizkulesi.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f9cfd3c9ee-5339.jpg"], ["İstanbul", "PIERRE LOTI", "https://kamerayayin.ibb.istanbul/turistikcam/pierreloti.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/695cca876be48-3219.jpg"], ["İstanbul", "SALACAK", "https://kamerayayin.ibb.istanbul/turistikcam/salacak.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677fa9b441bcf-2290.jpg"], ["İstanbul", "SARAÇHANE", "https://kamerayayin.ibb.istanbul/turistikcam/sarachane.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/6784f45840bcc-3658.jpg"], ["İstanbul", "SULTANAHMET 2", "https://kamerayayin.ibb.istanbul/turistikcam/sultanahmet2.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/695ccbdd21d74-5412.jpg"], ["İstanbul", "ULUS PARKI", "https://kamerayayin.ibb.istanbul/turistikcam/ulusparki.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/6784f98cee7cd-7268.jpg"], ["İstanbul", "ANADOLU HİSARI", "https://kamerayayin.ibb.istanbul/turistikcam/anadoluhisari.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677e7821da6e0-3270.jpg"], ["İstanbul", "BEYAZIT KULESİ", "https://kamerayayin.ibb.istanbul/turistikcam/beyazitkulesi1.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f6fc09dec0-7892.jpg"], ["İstanbul", "BEYAZIT KULESİ 2", "https://kamerayayin.ibb.istanbul/turistikcam/beyazitkulesi2.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/695cb950745c8-1664.jpg"], ["İstanbul", "EYÜP SULTAN", "https://kamerayayin.ibb.istanbul/turistikcam/eyupsultan.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f794bba9e3-7496.jpg"], ["İstanbul", "HİDİV KASRI", "https://kamerayayin.ibb.istanbul/turistikcam/hidivkasri.stream/playlist.m3u8", "https://istanbuluseyret.ibb.istanbul/images/cameras/fullxfull/677f7ba28f1d5-8109.jpg"]]
 const cameras=[["Konak", "İzmir Gümrük Borsası", "https://izum-cams.izmir.bel.tr/mjpeg/4e23c106-5536-4560-931f-01ace531e506", ""], ["Konak", "İzmir Kahramanlar Kapısı", "https://izum-cams.izmir.bel.tr/mjpeg/4913387e-3324-4fc8-af70-f070cf71d857", ""], ["Konak", "İzmir Eşrefpaşa Hastanesi Kavşağı / Konak Eşrefpaşa Hastanesi Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/54dceff0-9115-4eb8-b470-b15e93ed8ef8", "https://izum.izmir.bel.tr/v1/api/images/658a33a1625e4f18f8421159"], ["Bornova", "Bornova Stadyum Kavşağı İzmir", "https://izum-cams.izmir.bel.tr/mjpeg/282ac058-5097-4b44-bda8-47167c9786db", ""], ["Konak", "Pehlivanoğlu Kavşağı İzmir", "https://izum-cams.izmir.bel.tr/mjpeg/ebe1b78d-f903-4f2c-b07b-32fbaed451eb", ""], ["Bayraklı", "Adnan Kahveci Köprüsü İzmir / Bayraklı Adnan Kahveci Köprülü Kavşağı & Altınyol Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/9752f5bf-e862-4036-ad2d-cd0cc7b43de7", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421594"], ["Konak", "Smyrna Kavşağı İzmir", "https://izum-cams.izmir.bel.tr/mjpeg/caee5bb4-b498-41e8-965e-0dae335e61a2", ""], ["Bornova", "İzmir Ege Üniversitesi Hastanesi / Bornova Ege Üniversitesi Hastanesi & Ankara Caddesi Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/d8a31aa4-97ce-4aa2-811a-aef2c8dfac19", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f842157d"], ["Bornova", "Bornova Kemalpaşa Caddesi", "https://izum-cams.izmir.bel.tr/mjpeg/936a17bf-a166-4c5c-a491-15c7cd90cfa2", ""], ["Bornova", "İzmir Migros Kavşağı / Bornova Migros Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/382fa8d3-ecca-438c-822e-f73ef86e6d67", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f842156a"], ["Karşıyaka", "İzmir Bahariye Mahallesi / Karşıyaka Zübeyde Hanim Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/52af3693-cfef-4f7c-99bb-400e4d96630f", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421599"], ["Konak", "İzmir Soğukkuyu Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/dc6abc36-4a0b-4780-9e8b-4d67eb5ec60b", ""], ["Karşıyaka", "İzmir Yeni Girne Kavşağı / Karşıyaka Yeni Girne Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/c2524620-685c-43b5-a95f-1eb33863afb9", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421595"], ["Karşıyaka", "İzmir Demirköprü / Karşıyaka Demirköprü", "https://izum-cams.izmir.bel.tr/mjpeg/4e8211b9-f36e-4b7a-9a1c-8a89cff673c8", "https://izum.izmir.bel.tr/v1/api/images/658a9625625e4f18f842141e"], ["Karşıyaka", "İzmir Atakent / Karşıyaka Atakent Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/584cfd94-98e5-4874-a582-e30a971624c3", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f842159f"], ["Konak", "İzmir Karya Evleri", "https://izum-cams.izmir.bel.tr/mjpeg/1b4a6338-b0b3-435b-a26a-25222cf0be08", ""], ["Çiğli", "İzmir Çiğli / Çiğli Çiğli İtfaiye", "https://izum-cams.izmir.bel.tr/mjpeg/3a581c91-3506-484c-8444-4ea06b14410f", "https://izum.izmir.bel.tr/v1/api/images/658ac756625e4f18f8421525"], ["Çiğli", "İzmir Egekent / Çiğli Egekent", "https://izum-cams.izmir.bel.tr/mjpeg/9e143284-f992-4d67-950f-63a5a9cb8f71", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421596"], ["Çiğli", "İzmir Harmandalı Kavşağı / Çiğli Harmandali Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/bbe83278-5c42-4641-9454-70bbe43de1aa", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421565"], ["Konak", "İzmir Köstence Köprüsü / Konak Kostence Köprüsü Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/336d42fe-4946-4669-b536-5e1b8fc4a267", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f842156c"], ["Konak", "İzmir Eşrefpaşa / İzmir Eşref Paşa", "https://izum-cams.izmir.bel.tr/mjpeg/524f77fc-7edc-4eba-be51-c9dbbd516cbf", ""], ["Konak", "İzmir Hıfzıssıhha Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/a4808057-b7a5-4b69-9d52-fba73f597703", ""], ["Konak", "İzmir Küçükyalı", "https://izum-cams.izmir.bel.tr/mjpeg/df463759-3be8-4630-8de1-de1f7185a38c", ""], ["Konak", "İzmir Göztepe / Göztepe Sahil Bulvarı & İskele", "https://izum-cams.izmir.bel.tr/mjpeg/632d8d02-9282-490d-8003-ae79b7b5d984", "https://izum.izmir.bel.tr/v1/api/images/64f57972625e4f0d6421ee03"], ["Balçova", "Balçova", "https://izum-cams.izmir.bel.tr/mjpeg/041dba7c-98f6-4026-a554-65977a248171", ""], ["Balçova", "Balçova Kipa Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/b377c86a-7ab0-4f9d-a463-46395f540cad", ""], ["Narlıdere", "Narlıdere Folkart Kavşağı / İzmir Mithatpaşa Caddesi / Bayraklı Narlidere Folkart", "https://izum-cams.izmir.bel.tr/mjpeg/5ad02030-cd32-4a98-8826-a97383799047", "https://izum.izmir.bel.tr/v1/api/images/658ad558625e4f18f842158f"], ["Narlıdere", "Narlıdere Otoban Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/85afd98d-1c1e-4c4c-a766-52d1fe4230be", ""], ["Narlıdere", "Narlıdere Sahil", "https://izum-cams.izmir.bel.tr/mjpeg/8aa35cea-328f-4e93-b51f-7559cda13a23&amp;1664864705551", ""], ["Güzelbahçe", "Maltepe Askeri Lisesi / Güzelbahçe Maltepe Askeri Lisesi", "https://izum-cams.izmir.bel.tr/mjpeg/6e11455b-2c73-437f-868c-5fa50c63233a", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421576"], ["Gaziemir", "Gaziemir Kipa Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/d0656cf9-6c9c-45ea-a483-8cef7c20fe8e", ""], ["Gaziemir", "İzmir Gaziemir Önder Caddesi / Gaziemir Gaziemir Migros", "https://izum-cams.izmir.bel.tr/mjpeg/5ff56631-ca03-41de-ba35-9069dfb6fb62", ""], ["Konak", "İzmir Fahrettin Altay Meydanı", "https://izum-cams.izmir.bel.tr/mjpeg/c001270e-d775-4819-988d-0cd4a97eea38", ""], ["Konak", "İzmir Gazi Bulvarı / İzmir Çankaya Meydanı / İzmir Saat Kulesi / Konak Çankaya", "https://izum-cams.izmir.bel.tr/mjpeg/604e7624-ba21-427a-a48b-1fa1966d7294", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421591"], ["Konak", "İzmir Üçkuyular", "https://izum-cams.izmir.bel.tr/mjpeg/871a4fd2-7133-42ec-b6d1-126668a2655f", ""], ["Karşıyaka", "Mavisehir Balikci Barinagi / Karşıyaka Mavişehir Girişi & Caher Dudayev Bulvarı Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/a8933525-5c3b-4d22-87d3-18d70b1a04d4", "https://izum.izmir.bel.tr/v1/api/images/658acad9625e4f18f842153f"], ["Konak", "Cumhuriyet Bulvari Giris / İzmir Cumhuriyet Meydanı / Cumhuriyet Meydanı & Pasaport Sahil", "https://izum-cams.izmir.bel.tr/mjpeg/e052b2e0-feaa-401c-b8c5-727379779d18", "https://izum.izmir.bel.tr/v1/api/images/658ac756625e4f18f8421519"], ["Konak", "Karataş İzmir / Tarihi Asansör & Karataş Sahil Bulvarı", "https://izum-cams.izmir.bel.tr/mjpeg/7ebee59d-6707-4112-8a5c-24e7f98e1507", "https://izum.izmir.bel.tr/v1/api/images/658a766f625e4f18f8421314"], ["Bornova", "Bornova Cumhuriyet Meydani / Bornova Bornova Hükümet Konaği", "https://izum-cams.izmir.bel.tr/mjpeg/b7ea8f3c-4ed5-43e6-9aa4-885a26fc25b1", "https://izum.izmir.bel.tr/v1/api/images/658ad558625e4f18f842158c"], ["Konak", "Üçyol Meydanı İzmir / Konak Üçyol Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/e4796815-f5f7-4e0e-8bdf-7fc8298e956f", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f842156f"], ["Konak", "İnönü Meydanı İzmir", "https://izum-cams.izmir.bel.tr/mjpeg/456529a6-78dd-431b-8d8b-cba789f43b5f", ""], ["Konak", "İzmir Yeşildere / Yeşildere Caddesi (Uçanyol & Havalimanı Yolu)", "https://izum-cams.izmir.bel.tr/mjpeg/01d9ca62-f179-4289-bf4a-df5c2344709a", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f842159a"], ["Konak", "Lozan Meydanı İzmir", "https://izum-cams.izmir.bel.tr/mjpeg/3042d90a-7906-4100-8099-57876c4ea8eb", ""], ["Konak", "İzmir Fuar Yunuslar Yolu", "https://izum-cams.izmir.bel.tr/mjpeg/09ad8dc8-ee5d-48fb-abec-69442aa2b03b", ""], ["Bayraklı", "İzmir Bayraklı / Bayraklı İzmir Arena", "https://izum-cams.izmir.bel.tr/mjpeg/bb72d507-0c47-43a5-b349-092587fc4c14", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421581"], ["Konak", "İzmir Bostanlı Sahili", "https://izum-cams.izmir.bel.tr/mjpeg/cd91d30d-7166-4a4d-b419-c4dfa6462f25", ""], ["Konak", "Alsancak Garı Mobese Kamera / Alsancak Gar Meydanı & Talatpaşa Bulvarı", "https://izum-cams.izmir.bel.tr/mjpeg/7918e064-f02e-4a6f-aaf2-2775f9788436", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f842155e"], ["Narlıdere", "Narlıdere Mobese Kamera", "https://izum-cams.izmir.bel.tr/mjpeg/3550584b-cf12-4fa5-8e01-45a100d4a8e0", ""], ["Karşıyaka", "Karşıyaka Çarşı / Karşıyaka Karşiyaka Naldöken Köprüsü", "https://izum-cams.izmir.bel.tr/mjpeg/e4294d19-08e0-4fb3-8031-96a33b2adaa1", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f842159c"], ["Konak", "İzmir Konak Pier / İzmir Konak İskele / Konak Meydanı, Saat Kulesi Aksı & Konak Pier", "https://izum-cams.izmir.bel.tr/mjpeg/a5f1b361-48fa-42f5-ac43-86409bac9635", "https://izum.izmir.bel.tr/v1/api/images/658abcbd625e4f18f84214b9"], ["Konak", "Gündoğdu Meydanı / Alsancak Gündoğdu Meydanı & Kordonboyu", "https://izum-cams.izmir.bel.tr/mjpeg/4b083fa2-dcf2-43c0-8888-bcfd5edb7a33", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f842157a"], ["Konak", "İzmir Kordon / Alsancak 2. Kordon & Liman Caddesi", "https://izum-cams.izmir.bel.tr/mjpeg/a7b8d681-327e-4485-b8a9-2cc0af9c5fa8", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421564"], ["Konak", "İzmir Konak Şato / İzmir Gümrük / Konak Varyant, Bahribaba & Halil Rıfat Paşa", "https://izum-cams.izmir.bel.tr/mjpeg/fd4be714-623d-4eec-bbd5-cfbaab17f0b5", "https://izum.izmir.bel.tr/v1/api/images/658a7d82625e4f18f8421350"], ["Konak", "İzmir Basmane / Basmane Meydanı, Gar & Kültürpark Fuar Kapısı Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/f8554d81-c886-47a2-81b2-ff124c977b29", "https://izum.izmir.bel.tr/v1/api/images/658a7a02625e4f18f8421330"], ["Karşıyaka", "İzmir Karsıyaka İskele / Karşıyaka İskele, Çarşı Girişi & Atatürk Anıtı", "https://izum-cams.izmir.bel.tr/mjpeg/1bf4a0ed-5183-4d17-ba61-a999e041b6e7", "https://izum.izmir.bel.tr/v1/api/images/658ac756625e4f18f8421521"], ["Karşıyaka", "Bostanlı Sahil, İskele & Hasan Ali Yücel Bulvarı / Konak Şair Eşref Bulvarı", "https://izum-cams.izmir.bel.tr/mjpeg/7346fa3e-4c41-461b-a74f-43ac5532c6f6", "https://izum.izmir.bel.tr/v1/api/images/5a7f6ee5625e4f069cac771f"], ["Bayraklı", "Bayraklı Altınyol & Gökdelenler Bölgesi", "https://izum-cams.izmir.bel.tr/mjpeg/40533045-0cd5-43a7-9c65-bdd948da8641", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421562"], ["Buca", "Buca Üçkuyular Meydanı & Özmen Caddesi", "https://izum-cams.izmir.bel.tr/mjpeg/d5a3c713-6ef2-4cc2-b5d9-4713aecd7b94", "https://izum.izmir.bel.tr/v1/api/images/658acad9625e4f18f8421540"], ["Buca", "Buca Şirinyer Koşuyolu & Hipodrom Caddesi", "https://izum-cams.izmir.bel.tr/mjpeg/fe9c3733-3630-49c1-b833-b0e861a13f67", "https://izum.izmir.bel.tr/v1/api/images/658acad9625e4f18f8421533"], ["Konak", "Montrö Meydanı, Kültürpark & Şair Eşref Bulvarı Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/f987ad08-6086-4cf1-a0a5-a55b9396cba2", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421579"], ["Gaziemir", "Gaziemir Akçay Caddesi, ESBAŞ & Havalimanı Yolu Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/a3bf2d58-a528-4215-85da-29e85a94934e", "https://izum.izmir.bel.tr/v1/api/images/61bd2812625e4f6a6c987e14"], ["Balçova", "Üçkuyular İskele, Levent Marina & Balçova Sahil Kamerası", "https://izum-cams.izmir.bel.tr/mjpeg/5eb3b40b-b795-4239-bd97-a5b6a9ae5aeb", "https://izum.izmir.bel.tr/v1/api/images/658a928f625e4f18f84213ef"], ["Bayraklı", "Bayraklı Egemak Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/6c1e56bd-f076-4ec2-b3ea-0cf5fe0e7223", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421592"], ["Bayraklı", "Bayraklı Altinyol", "https://izum-cams.izmir.bel.tr/mjpeg/9547c480-6ff5-4b7f-9340-9951c1f199be", "https://izum.izmir.bel.tr/v1/api/images/6091f8a1625e4f1d60569954"], ["Buca", "Buca Yesillik Caddesi Buca Ayrimi", "https://izum-cams.izmir.bel.tr/mjpeg/e0bdc30c-9fec-4156-9e45-1aa83ad03db0", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421574"], ["Buca", "Buca Şirinyer Tapu", "https://izum-cams.izmir.bel.tr/mjpeg/b2da00ad-3b25-4ccc-badd-c6bae49a2802", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421571"], ["Buca", "Buca Çevikbir Meydanı", "https://izum-cams.izmir.bel.tr/mjpeg/1bbfebc8-6e4b-419a-bfee-9598ae95b2df", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421561"], ["Konak", "Konak İslam Enstitüsü", "https://izum-cams.izmir.bel.tr/mjpeg/2c8135ad-ed2e-4146-a975-f41dd61118ce", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421563"], ["Balçova", "Balçova Denizmen Kavşağı", "https://izum-cams.izmir.bel.tr/mjpeg/b163641a-8814-421b-a7f9-2ac4ed2c51fc", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421568"], ["Karabağlar", "Karabağlar Yaşayanlar", "https://izum-cams.izmir.bel.tr/mjpeg/eb28dc29-613c-4647-a317-302fdb73680c", "https://izum.izmir.bel.tr/v1/api/images/5bed5535625e4f11504182d2"], ["Karabağlar", "Karabağlar Orcaner", "https://izum-cams.izmir.bel.tr/mjpeg/f2a33c4a-ec69-4963-bef1-852ec0cc0509", "https://izum.izmir.bel.tr/v1/api/images/5bec34f0625e4f14bcf06d12"], ["Güzelbahçe", "Güzelbahçe Güzelbahçe Girişi", "https://izum-cams.izmir.bel.tr/mjpeg/661c6ff9-25dd-4bbd-b95c-652fafbafb1e", "https://izum.izmir.bel.tr/v1/api/images/658acad9625e4f18f842153a"], ["Bayraklı", "Bayraklı Halkapinar Aktarma", "https://izum-cams.izmir.bel.tr/mjpeg/2388bba8-ae80-45c0-9c7f-92bed7a963f5", "https://izum.izmir.bel.tr/v1/api/images/6229f9d4625e4f8ffc248bb6"], ["Güzelbahçe", "Güzelbahçe Narlidere Atik Su Aritma Tesisi", "https://izum-cams.izmir.bel.tr/mjpeg/8aa35cea-328f-4e93-b51f-7559cda13a23", "https://izum.izmir.bel.tr/v1/api/images/658ac756625e4f18f842151f"], ["Karşıyaka", "Karşıyaka Girne Lunapark(arizali)", "https://izum-cams.izmir.bel.tr/mjpeg/7fba19cb-8517-4fcb-bf55-934a4af1a9b5", "https://izum.izmir.bel.tr/v1/api/images/62a3010c625e4f1524afb6e2"], ["Konak", "Konak Tekel Meydanı", "https://izum-cams.izmir.bel.tr/mjpeg/746fca9f-1c55-4b6e-9d58-cd2d1639f46a", "https://izum.izmir.bel.tr/v1/api/images/658ad1e5625e4f18f8421578"], ["Menemen", "Menemen Seyrek Köprüsü", "https://izum-cams.izmir.bel.tr/mjpeg/efef7740-c174-421c-86a7-6f80bd2f851c", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f842159e"], ["Buca", "Buca Gida Çarşisi", "https://izum-cams.izmir.bel.tr/mjpeg/f25b81e9-e358-4445-85d8-ea30f741fb03", "https://izum.izmir.bel.tr/v1/api/images/5b14ce5a625e4f260474562f"], ["Balçova", "Balçova Mksb", "https://izum-cams.izmir.bel.tr/mjpeg/9a14db8d-6490-4917-954d-bfec9beab556", "https://izum.izmir.bel.tr/v1/api/images/658ad559625e4f18f8421598"], ["Bayraklı", "Bayraklı Meslek Fabrikasi", "https://izum-cams.izmir.bel.tr/mjpeg/dc3b5dd0-ba26-40ca-9bc3-0d4dadea7480", "https://izum.izmir.bel.tr/v1/api/images/658ac043625e4f18f84214d9"]]
 function read19(k,d){try{return JSON.parse(localStorage.getItem('dx19'+k))??d}catch{return d}}
 function save19(k,v){try{localStorage.setItem('dx19'+k,JSON.stringify(v))}catch{}}
 const rank=new Map(),english=read19('lang19','tr')==='en'
-const dict19={"Kapat":"Close","Kamera ara":"Search cameras","Favoriler":"Favorites","Tümü":"All","Haritayı kapat ×":"Close map ×","Yayın bilgileri":"Stream info","Oynatıcı ayarları":"Player settings","Atla →": "Skip →", "Çevirmek için sürükle": "Drag to rotate", "↻ Otomatik dönüş": "↻ Auto rotate", "Kameralara gir →": "Open cameras →", "Şehir seç": "Choose a city", "Menü": "Menu", "Paylaş ↗": "Share ↗", "Kamera": "Camera", "Doğrulanan": "Verified", "Favori": "Saved", "Hata kayıtları": "Error log", "Temizle": "Clear", "Görünüm ve tasarruf": "Appearance and power", "Vurgu rengi": "Accent", "Lavanta": "Lavender", "Beyaz": "White", "Mor": "Purple", "Buz mavisi": "Ice blue", "Nane": "Mint", "Özel renk": "Custom color", "Panel opaklığı": "Panel opacity", "Köşe yuvarlaklığı": "Corner radius", "Performans modu": "Performance mode", "Ayarları sıfırla": "Reset settings", "OLED siyahı": "OLED black", "Düşük internet kullanımı": "Data saver", "Pil tasarrufu": "Battery saver", "Tasarrufta önizlemeler durur. Uygun yayınlarda düşük kalite veya aralıklı fotoğraf kullanılır. Pil modu ayrıca hareketleri ve hava durumu yenilemeyi kapatır.": "Saver modes pause previews and use lower quality or snapshots where available. Battery saver also pauses animations and weather updates.", "Ana ekrana ekle": "Add to home screen", "Karıştır": "Random", "Son izlenenler": "Recently viewed", "☆ Favoriler": "☆ Favorites", "Harita": "Map", "Trafik": "Traffic", "2 ekran": "2 views", "4 ekran": "4 views", "6 ekran": "6 views", "Tüm ilçeler": "All districts", "İlçe": "District", "Meydan, cadde veya kavşak ara": "Search squares, streets or junctions", "Kamera ara": "Search cameras", "Sadece çalışanlar": "Verified only", "Yeniden kontrol et": "Check again", "Görüntü veren yayın bul": "Find a working stream", "Akış alındı": "Verified", "Doğrulanamadı": "Unverified", "Kapat ×": "Close ×", "Otomatik · canlı ve yedek": "Auto · live and backup", "Canlı · kaynak çözünürlüğü": "Live · original quality", "Tasarruf · 20 sn aralıkla fotoğraf": "Saver · snapshot every 20 s", "Sinema modu": "Cinema", "☆ Kaydet": "☆ Save", "Paylaş": "Share", "Tam ekran": "Full screen", "Yakınlaştır": "Zoom", "Yenile": "Retry", "Sesi aç": "Unmute", "Bu yayında ses kanalı yok.": "No audio channel on this stream.", "Görüntüyü büyüt": "Enlarge", "Çoklu izleme": "Multi view", "Her ekran için bir kamera seç. Mobil veri kullanımı artabilir.": "Choose a camera for each view. Mobile data usage may increase.", "Android ana ekranına ekle": "Add to Android home screen", "iPhone ana ekranına ekle": "Add to iPhone home screen", "Chrome menüsünden Ana ekrana ekle seçeneğini kullan. Cihazına göre Yükle veya Kısayol oluştur seçeneği görünür.": "In Chrome, choose Add to Home screen, then Install or Create shortcut.", "Safari’de Paylaş → Ana Ekrana Ekle → Ekle yolunu izle. Görünüyorsa Web Uygulaması Olarak Aç seçeneğini etkinleştir.": "In Safari, choose Share → Add to Home Screen → Add. Enable Open as Web App if available.", "Akış doğrulanamadı": "Stream not verified", "Tekrar bağlanılıyor…": "Reconnecting…", "İBB yayını açılıyor…": "Opening İBB stream…", "Sesi aç (varsa)": "Unmute if available", "Sesi kapat": "Mute", "Sıradaki kamera deneniyor…": "Trying next camera…", "Yayın kesildi. Yeniden deneniyor…": "Stream interrupted. Retrying…", "Yayın açılamadı. Yenile veya başka bir kamera seç.": "Stream unavailable. Retry or choose another camera.", "Başlatmak için videodaki oynat düğmesine dokun.": "Tap play to start.", "Son fotoğraf gösteriliyor · Canlı yayın tekrar deneniyor…": "Last snapshot · Retrying stream…", "Yedek görüntü yükleniyor…": "Loading snapshot…", "Yeniden bağlanılıyor…": "Reconnecting…", "Yayına bağlanılıyor…": "Connecting…", "Görüntü yok · Sıradaki yayın deneniyor…": "No video · Trying next stream…", "Seçilen yayınlardan görüntü alınamadı. Daha sonra tekrar dene.": "No video available. Try later.", "Canlı yayın tekrar deneniyor…": "Retrying stream…", "Son kare gösteriliyor · Yenileme tekrar denenecek.": "Last frame · Retrying soon.", "Bağlantı kesildi · Tekrar denenecek.": "Disconnected · Retrying soon.", "Güncelleme durdu. Son kare gösteriliyor.": "Updates stopped. Last frame shown.", "Kaynağa bağlanılamadı. Yenile veya sonraki kameraya geç.": "Connection failed. Retry or skip.", "Yayın sesini dinlemek için oynat.": "Play to hear audio.", "Yayın sesi yüklenemedi.": "Audio unavailable.", "Fotoğraf ·": "Snapshot ·", "itibarıyla alındı. Çekim zamanı bilinmiyor.": "received. Capture time unknown.", "Ardışık kareler alındı ·": "Frames received ·", "Yayın aranıyor · Kalan": "Searching · Remaining", "Yayın doğrulanıyor · Kalan": "Checking · Remaining", "Ardışık kareler bekleniyor…": "Waiting for frames…", "Görüntü var, akış doğrulanamadı. Bu kamera filtreye eklenmedi.": "Image received, stream unverified. Excluded from verified list.", "Küçült": "Reduce", "Duraklatıldı": "Paused", "Önizleme yok · Yayını dene": "No preview · Try stream", "▶ Yayını aç": "▶ Open stream", "Doğrulanmış yayın yok.": "No verified streams.", "Bu seçimde izlenen kamera yok.": "No viewing history here.", "Bu seçimde favori yok.": "No favorites here.", "Eşleşme yok. İlçeyi veya aramayı değiştir.": "No match. Change district or search.", "· Doğrulanamadı": "· Unverified", "· Akış kontrol edildi": "· Stream verified", "· Konum belirsiz": "· Location uncertain", "Kontrolü durdur": "Stop checking", "Liste son kontrolün sonuçlarını gösteriyor.": "Showing latest check results.", "Tüm kameraları göster": "Show all cameras", "İBB turistik kameraları · Kartlardaki görseller önizlemedir. İzlemek için bir kamera seç.": "İBB visitor cameras · Images are previews. Choose a camera to watch.", "İZUM · Bazı tarayıcılar ardışık kareleri bildirmediğinde yayınlar çalışanlar filtresinde görünmeyebilir.": "İZUM · Some browsers cannot report successive frames. Verified results may be incomplete.", "Kaynak · İstanbul Büyükşehir Belediyesi / İstanbul’u Seyret": "Source · Istanbul Metropolitan Municipality / İstanbul’u Seyret", "Kaynaklar · İZUM ve Canlı İzmir": "Sources · İZUM and Canlı İzmir", "★ Kayıtlı": "★ Saved", "Hava durumu alınıyor…": "Loading weather…", "Açık": "Clear", "Bulutlu": "Cloudy", "Sisli": "Fog", "Gök gürültülü": "Thunderstorm", "Karlı": "Snow", "Yağışlı": "Rain", "· Rüzgâr": "· Wind", "Hava durumu alınamadı.": "Weather unavailable.", "Yandex trafik haritası": "Yandex traffic map", "Yandex Trafik · Yeşil akıcı, kırmızı yoğun. Renksiz yollarda veri olmayabilir.": "Yandex Traffic · Green means clear, red means heavy traffic. Uncolored roads may lack data.", "Noktalar yaklaşık ilçe merkezleridir. Kameraları görmek için dokun.": "Approximate district centers. Tap for cameras.", "İBB konumları · Anadolu Hisarı yaklaşık konumdur. Noktaya dokunarak kamera seç.": "İBB locations · Anadolu Hisarı is approximate. Tap a point to choose a camera.", "Harita yükleniyor…": "Loading map…", "Harita yüklenemedi. Listeyi kullanabilirsin.": "Map unavailable. Use the list.", "Bağlanılıyor…": "Connecting…", "Yayın açık": "Streaming", "Çık ×": "Exit ×", "Bağlantı kopyalandı.": "Link copied.", "Oynata dokun": "Tap play", "kamera": "cameras", "Kontrol ediliyor ·": "Checking ·", "kontrol edildi": "checked", "Otomatik kalite": "Auto quality", "Otomatik · tasarruf": "Auto · saver", "15 sn ↻": "15 s ↻", "Önceki kamera": "Previous camera", "Sonraki kamera": "Next camera"}
+const dict19={"Akış":"Stream","Görüntü":"Image","Açılmadı":"Failed","Bekleyen":"Unchecked","İzmir fotoğrafları · Canlı değil":"Izmir photos · Not live","Webcam Galore · Çekim tarihi bilinmiyor. Görüntüler eski olabilir.":"Webcam Galore · Capture date unknown. Images may be outdated.","Kapat":"Close","Kamera ara":"Search cameras","Favoriler":"Favorites","Tümü":"All","Haritayı kapat ×":"Close map ×","Yayın bilgileri":"Stream info","Oynatıcı ayarları":"Player settings","Atla →": "Skip →", "Çevirmek için sürükle": "Drag to rotate", "↻ Otomatik dönüş": "↻ Auto rotate", "Kameralara gir →": "Open cameras →", "Şehir seç": "Choose a city", "Menü": "Menu", "Paylaş ↗": "Share ↗", "Kamera": "Camera", "Doğrulanan": "Verified", "Favori": "Saved", "Hata kayıtları": "Error log", "Temizle": "Clear", "Görünüm ve tasarruf": "Appearance and power", "Vurgu rengi": "Accent", "Lavanta": "Lavender", "Beyaz": "White", "Mor": "Purple", "Buz mavisi": "Ice blue", "Nane": "Mint", "Özel renk": "Custom color", "Panel opaklığı": "Panel opacity", "Köşe yuvarlaklığı": "Corner radius", "Performans modu": "Performance mode", "Ayarları sıfırla": "Reset settings", "OLED siyahı": "OLED black", "Düşük internet kullanımı": "Data saver", "Pil tasarrufu": "Battery saver", "Tasarrufta önizlemeler durur. Uygun yayınlarda düşük kalite veya aralıklı fotoğraf kullanılır. Pil modu ayrıca hareketleri ve hava durumu yenilemeyi kapatır.": "Saver modes pause previews and use lower quality or snapshots where available. Battery saver also pauses animations and weather updates.", "Ana ekrana ekle": "Add to home screen", "Karıştır": "Random", "Son izlenenler": "Recently viewed", "☆ Favoriler": "☆ Favorites", "Harita": "Map", "Trafik": "Traffic", "2 ekran": "2 views", "4 ekran": "4 views", "6 ekran": "6 views", "Tüm ilçeler": "All districts", "İlçe": "District", "Meydan, cadde veya kavşak ara": "Search squares, streets or junctions", "Kamera ara": "Search cameras", "Sadece çalışanlar": "Verified only", "Yeniden kontrol et": "Check again", "Görüntü veren yayın bul": "Find a working stream", "Akış alındı": "Verified", "Doğrulanamadı": "Unverified", "Kapat ×": "Close ×", "Otomatik · canlı ve yedek": "Auto · live and backup", "Canlı · kaynak çözünürlüğü": "Live · original quality", "Tasarruf · 20 sn aralıkla fotoğraf": "Saver · snapshot every 20 s", "Sinema modu": "Cinema", "☆ Kaydet": "☆ Save", "Paylaş": "Share", "Tam ekran": "Full screen", "Yakınlaştır": "Zoom", "Yenile": "Retry", "Sesi aç": "Unmute", "Bu yayında ses kanalı yok.": "No audio channel on this stream.", "Görüntüyü büyüt": "Enlarge", "Çoklu izleme": "Multi view", "Her ekran için bir kamera seç. Mobil veri kullanımı artabilir.": "Choose a camera for each view. Mobile data usage may increase.", "Android ana ekranına ekle": "Add to Android home screen", "iPhone ana ekranına ekle": "Add to iPhone home screen", "Chrome menüsünden Ana ekrana ekle seçeneğini kullan. Cihazına göre Yükle veya Kısayol oluştur seçeneği görünür.": "In Chrome, choose Add to Home screen, then Install or Create shortcut.", "Safari’de Paylaş → Ana Ekrana Ekle → Ekle yolunu izle. Görünüyorsa Web Uygulaması Olarak Aç seçeneğini etkinleştir.": "In Safari, choose Share → Add to Home Screen → Add. Enable Open as Web App if available.", "Akış doğrulanamadı": "Stream not verified", "Tekrar bağlanılıyor…": "Reconnecting…", "İBB yayını açılıyor…": "Opening İBB stream…", "Sesi aç (varsa)": "Unmute if available", "Sesi kapat": "Mute", "Sıradaki kamera deneniyor…": "Trying next camera…", "Yayın kesildi. Yeniden deneniyor…": "Stream interrupted. Retrying…", "Yayın açılamadı. Yenile veya başka bir kamera seç.": "Stream unavailable. Retry or choose another camera.", "Başlatmak için videodaki oynat düğmesine dokun.": "Tap play to start.", "Son fotoğraf gösteriliyor · Canlı yayın tekrar deneniyor…": "Last snapshot · Retrying stream…", "Yedek görüntü yükleniyor…": "Loading snapshot…", "Yeniden bağlanılıyor…": "Reconnecting…", "Yayına bağlanılıyor…": "Connecting…", "Görüntü yok · Sıradaki yayın deneniyor…": "No video · Trying next stream…", "Seçilen yayınlardan görüntü alınamadı. Daha sonra tekrar dene.": "No video available. Try later.", "Canlı yayın tekrar deneniyor…": "Retrying stream…", "Son kare gösteriliyor · Yenileme tekrar denenecek.": "Last frame · Retrying soon.", "Bağlantı kesildi · Tekrar denenecek.": "Disconnected · Retrying soon.", "Güncelleme durdu. Son kare gösteriliyor.": "Updates stopped. Last frame shown.", "Kaynağa bağlanılamadı. Yenile veya sonraki kameraya geç.": "Connection failed. Retry or skip.", "Yayın sesini dinlemek için oynat.": "Play to hear audio.", "Yayın sesi yüklenemedi.": "Audio unavailable.", "Fotoğraf ·": "Snapshot ·", "itibarıyla alındı. Çekim zamanı bilinmiyor.": "received. Capture time unknown.", "Ardışık kareler alındı ·": "Frames received ·", "Yayın aranıyor · Kalan": "Searching · Remaining", "Yayın doğrulanıyor · Kalan": "Checking · Remaining", "Ardışık kareler bekleniyor…": "Waiting for frames…", "Görüntü var, akış doğrulanamadı. Bu kamera filtreye eklenmedi.": "Image received, stream unverified. Excluded from verified list.", "Küçült": "Reduce", "Duraklatıldı": "Paused", "Önizleme yok · Yayını dene": "No preview · Try stream", "▶ Yayını aç": "▶ Open stream", "Doğrulanmış yayın yok.": "No verified streams.", "Bu seçimde izlenen kamera yok.": "No viewing history here.", "Bu seçimde favori yok.": "No favorites here.", "Eşleşme yok. İlçeyi veya aramayı değiştir.": "No match. Change district or search.", "· Doğrulanamadı": "· Unverified", "· Akış kontrol edildi": "· Stream verified", "· Konum belirsiz": "· Location uncertain", "Kontrolü durdur": "Stop checking", "Liste son kontrolün sonuçlarını gösteriyor.": "Showing latest check results.", "Tüm kameraları göster": "Show all cameras", "İBB turistik kameraları · Kartlardaki görseller önizlemedir. İzlemek için bir kamera seç.": "İBB visitor cameras · Images are previews. Choose a camera to watch.", "İZUM · Bazı tarayıcılar ardışık kareleri bildirmediğinde yayınlar çalışanlar filtresinde görünmeyebilir.": "İZUM · Some browsers cannot report successive frames. Verified results may be incomplete.", "Kaynak · İstanbul Büyükşehir Belediyesi / İstanbul’u Seyret": "Source · Istanbul Metropolitan Municipality / İstanbul’u Seyret", "Kaynaklar · İZUM ve Canlı İzmir": "Sources · İZUM and Canlı İzmir", "★ Kayıtlı": "★ Saved", "Hava durumu alınıyor…": "Loading weather…", "Açık": "Clear", "Bulutlu": "Cloudy", "Sisli": "Fog", "Gök gürültülü": "Thunderstorm", "Karlı": "Snow", "Yağışlı": "Rain", "· Rüzgâr": "· Wind", "Hava durumu alınamadı.": "Weather unavailable.", "Yandex trafik haritası": "Yandex traffic map", "Yandex Trafik · Yeşil akıcı, kırmızı yoğun. Renksiz yollarda veri olmayabilir.": "Yandex Traffic · Green means clear, red means heavy traffic. Uncolored roads may lack data.", "Noktalar yaklaşık ilçe merkezleridir. Kameraları görmek için dokun.": "Approximate district centers. Tap for cameras.", "İBB konumları · Anadolu Hisarı yaklaşık konumdur. Noktaya dokunarak kamera seç.": "İBB locations · Anadolu Hisarı is approximate. Tap a point to choose a camera.", "Harita yükleniyor…": "Loading map…", "Harita yüklenemedi. Listeyi kullanabilirsin.": "Map unavailable. Use the list.", "Bağlanılıyor…": "Connecting…", "Yayın açık": "Streaming", "Çık ×": "Exit ×", "Bağlantı kopyalandı.": "Link copied.", "Oynata dokun": "Tap play", "kamera": "cameras", "Kontrol ediliyor ·": "Checking ·", "kontrol edildi": "checked", "Otomatik kalite": "Auto quality", "Otomatik · tasarruf": "Auto · saver", "15 sn ↻": "15 s ↻", "Önceki kamera": "Previous camera", "Sonraki kamera": "Next camera"}
 function translate19(str){const key=str.trim();return english&&Object.hasOwn(dict19,key)?str.replace(key,dict19[key]):str}
 if(english){
  document.documentElement.lang='en'
@@ -251,11 +302,14 @@ function stats(){
  $('saved19').textContent=rows.filter(r=>stars.has(r[2])).length
  $('checked19').textContent=rows.filter(r=>fresh(r[2])).length
 }
-function fault(url){
- bad.add(url)
+function fault(url,reason){
+ photos.delete(url);seen.delete(url);bad.add(url)
+ const now=Date.now()
+ if(now-(issues.get(url)||0)<8000)return
+ issues.set(url,now)
  const row=ist.find(r=>r[2]===url)||cameras.find(r=>r[2]===url)
  const e=document.createElement('li')
- e.textContent=new Date().toLocaleTimeString('tr-TR')+' · '+(row?.[1]||'—')+' · '+(english?'Stream not verified':'Akış doğrulanamadı')
+ e.textContent=new Date().toLocaleTimeString('tr-TR')+' · '+(row?.[1]||'—')+' · '+(reason||tr24('Akış alınamadı','No stream received'))
  $('events').prepend(e);if($('events').children.length>50)$('events').lastChild.remove()
 }
 function reorder(grip,btn){
@@ -431,20 +485,83 @@ for(const name of [...new Set(cameras.map(c=>c[0]))].sort((a,b)=>a.localeCompare
 let filtered=[],current=0,timer,frame,shown,delay
 const viewer=$('viewer'),mode=$('mode'),bad=new Set(),seen=new Set()
 const verified=new Map()
-function mark(url){seen.add(url);verified.set(url,Date.now());bad.delete(url)}
-function fresh(u){return seen.has(u)&&Date.now()-verified.get(u)<90000}
+function mark(url){photos.delete(url);lastGood.set(url,Date.now());seen.add(url);verified.set(url,Date.now());bad.delete(url)}
+function fresh(u){return seen.has(u)&&(Date.now()<held24.get(u)||Date.now()-verified.get(u)<180000)}
+// Read multipart JPEG frames when the public camera permits cross-origin reads.
+// A native <img> remains the fallback when the browser cannot expose the bytes.
+const nativeUntil=new Map()
+function connectMJPEG(img,url,onFrame,onError){
+ img.onload=null
+ const origin=new URL(url).origin,controller=new AbortController()
+ let gone=false,blobURL='',native=false,received=false
+ function fallback(){
+  if(gone||native)return
+  native=true;controller.abort();img.onload=onFrame;img.src=url
+ }
+ const first=setTimeout(fallback,4500)
+ async function read(){
+  if(!window.ReadableStream||!img.decode||Date.now()<(nativeUntil.get(origin)||0))return fallback()
+  try{
+   const res=await fetch(url,{signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer'})
+   if(gone||native)return
+   if(!res.ok){clearTimeout(first);onError('HTTP '+res.status);return}
+   if(!res.body||!res.headers.get('content-type')?.toLowerCase().includes('multipart'))return fallback()
+   const reader=res.body.getReader()
+   let chunk=new Uint8Array(65536),len=0,prev=0,rendered=0
+   while(!gone&&!native){
+    const {value,done}=await reader.read()
+    if(done)break
+    for(let i=0;i<value.length;i++){
+     const byte=value[i]
+     if(!len){
+      if(prev===255&&byte===216){chunk[0]=255;chunk[1]=216;len=2}
+     }else{
+      if(len>=chunk.length){
+       if(len>=4194304)throw Error('Oversized frame')
+       const next=new Uint8Array(len*2);next.set(chunk);chunk=next
+      }
+      chunk[len++]=byte
+      if(prev===255&&byte===217){
+       const size=len;len=0
+       if(!rendered||performance.now()-rendered>(lite()?300:80)){
+        const pic=URL.createObjectURL(new Blob([chunk.subarray(0,size)],{type:'image/jpeg'}))
+        if(blobURL)URL.revokeObjectURL(blobURL)
+        blobURL=pic;img.src=pic
+        await img.decode()
+        if(gone||native)return
+        received=true;clearTimeout(first);rendered=performance.now()
+        onFrame()
+        if(gone)return
+       }
+      }
+     }
+     prev=byte
+    }
+   }
+   if(!gone&&!native)onError(tr24('Yayın sona erdi','Stream ended'))
+  }catch(err){
+   if(gone||native)return
+   if(received)return onError(tr24('Akış kesildi','Stream interrupted'))
+   if(err.name==='TypeError')nativeUntil.set(origin,Date.now()+60000)
+   fallback()
+  }
+ }
+ read()
+ return ()=>{gone=true;controller.abort();clearTimeout(first);if(blobURL)URL.revokeObjectURL(blobURL)}
+}
 function monitor(img,url,confirmed,failed,single){
+ let closeFeed=()=>{}
  let start=Date.now(),first=0,last=0,count=0,finished=false,valid=false
- function end(){if(finished)return;finished=true;clearInterval(t);img.onload=img.onerror=null}
- function reject(){if(!finished){end();failed()}}
+ function end(){if(finished)return;finished=true;clearInterval(t);closeFeed();img.onload=img.onerror=null}
+ function reject(){if(!finished){end();failed(tr24('Kare gelmedi','Frame timeout'))}}
  const t=setInterval(()=>{
   const now=Date.now()
-  if(!valid&&now-start>9500){
+  if(!valid&&now-start>(count===1&&nativeUntil.get(new URL(url).origin)>now?5000:9500)){
    if(single&&img.naturalWidth>=160&&img.naturalHeight>=90){end();single()}
    else reject()
   }else if(valid&&now-last>10000)reject()
  },400)
- img.onerror=reject
+ img.onerror=()=>{if(!finished){end();failed(tr24('Yayın yüklenemedi','Load failed'))}}
  img.onload=()=>{
   if(finished||img.naturalWidth<160||img.naturalHeight<90)return
   const now=Date.now()
@@ -456,10 +573,10 @@ function monitor(img,url,confirmed,failed,single){
   }
  }
  img.referrerPolicy='no-referrer'
- img.src=url
+ closeFeed=connectMJPEG(img,url,img.onload,reason=>{if(!finished){end();failed(reason)}})
  return end
 }
-let release=null,releaseProbe=null
+let release=null
 function discard(img){
  if(!img)return
  img.onerror=img.onload=null
@@ -489,7 +606,7 @@ $('findcam').onclick=()=>{
 function play(index,queue=null){
  if(!filtered.length)return
  cancelAnimationFrame(searchFrame)
- if(only){pauseCheck();if(mode.value==='slow')mode.value='auto'}
+ pauseCheck();if(only){if(mode.value==='slow')mode.value='auto'}
  stopCam()
  current=(index+filtered.length)%filtered.length
  const [area,title,url,snapshot,publicAudio]=filtered[current]
@@ -513,9 +630,9 @@ function play(index,queue=null){
   if(shown&&!still)status.textContent=translate19('Son fotoğraf gösteriliyor · Canlı yayın tekrar deneniyor…')
   if(!shown)status.textContent=still?translate19('Yedek görüntü yükleniyor…'):attempt?translate19('Yeniden bağlanılıyor…'):translate19('Yayına bağlanılıyor…')
   img.alt='';img.referrerPolicy='no-referrer'
-  function fail(){
+  function fail(reason){
    if(img!==frame||!viewer.open)return
-   if(!still){fault(url);seen.delete(url)}
+   if(!still){seen.delete(url);if(!snapshot||queue||only||mode.value!=='auto')fault(url,typeof reason==='string'?reason:undefined)}
    stopAudio()
    clearInterval(timer);clearTimeout(delay);frame=null
    discard(img)
@@ -527,7 +644,7 @@ function play(index,queue=null){
     return
    }
    if(!only&&!still&&mode.value==='auto'&&snapshot){
-    if(!shown&&!attempt){status.textContent=translate19('Canlı yayın tekrar deneniyor…');delay=setTimeout(()=>request(false,1),1200);return}
+    
     request(true);return
    }
    if(!attempt){
@@ -539,10 +656,11 @@ function play(index,queue=null){
   }
   function loaded(){
    if(frame!==img||ready||!img.naturalWidth)return
+   if(img.naturalWidth<160||img.naturalHeight<90){fail();return}
    ready=true;queue=null;clearInterval(timer)
    if(shown!==img)discard(shown)
    if(!shown)watched(url);shown=img;if(img.parentNode!==$('screen'))$('screen').replaceChildren(img)
-   setScale(scale);bad.delete(url);if(!still)mark(url)
+   setScale(scale);bad.delete(url);if(!still)mark(url);else rememberImage(url)
    if(!still&&publicAudio?.startsWith('https://')){
     const audio=$('sound')
     audio.src=publicAudio;audio.hidden=false
@@ -559,7 +677,7 @@ function play(index,queue=null){
    status.textContent=queue?translate19('Yayın doğrulanıyor · Kalan ')+(queue.length+1):translate19('Ardışık kareler bekleniyor…')
    release=monitor(img,url,loaded,fail,queue||only?null:()=>{
     if(frame!==img)return
-    seen.delete(url);discard(shown);shown=img;$('screen').replaceChildren(img)
+    rememberImage(url);watched(url);discard(shown);shown=img;$('screen').replaceChildren(img)
     status.textContent=translate19('Görüntü var, akış doğrulanamadı. Bu kamera filtreye eklenmedi.')
     img.onerror=fail
    })
@@ -591,7 +709,7 @@ const observer='IntersectionObserver' in window?new IntersectionObserver(entries
  pump()
 },{rootMargin:'110px 0px'}):null
 function pump(){
- if(lite()||!entered||document.hidden||viewer.open||$('wall').open||$('intro').open)return
+ if(scanning||lite()||!entered||document.hidden||viewer.open||$('wall').open||$('intro').open)return
  for(const img of pending){
   if(activePreviews>=3)break
   pending.delete(img)
@@ -632,8 +750,8 @@ function showCams(keep=false){
   nextRows.splice(0,nextRows.length,...ordered)
  }
  $('six').disabled=nextRows.length<6;$('random').disabled=!nextRows.length
- if(!recentOnly)nextRows.sort((a,b)=>(rank.get(a[2])??999)-(rank.get(b[2])??999))
- stats()
+ if(!recentOnly)nextRows.sort((a,b)=>(rank.get(a[2])??999)-(rank.get(b[2])??999)||Number(fresh(b[2]))-Number(fresh(a[2]))||Number(recentImage(b[2]))-Number(recentImage(a[2]))||Number(bad.has(a[2]))-Number(bad.has(b[2])))
+ stats();health()
  const changed=nextRows.length!==filtered.length||nextRows.some((x,i)=>filtered[i]!==x)
  filtered=nextRows
  $('findcam').disabled=!filtered.length
@@ -644,12 +762,12 @@ function showCams(keep=false){
   const frag=document.createDocumentFragment()
   for(const row of filtered)frag.append(cards.get(row[2])||makeCard(row))
   box.replaceChildren(frag)
-  box.classList.remove('swap');requestAnimationFrame(()=>box.classList.add('swap'))
+  if(!keep){box.classList.remove('swap');requestAnimationFrame(()=>box.classList.add('swap'))}
  }
  for(const row of filtered){
   const [a,b,url]=row,btn=cards.get(url),tag=btn.tag
-  const flag=bad.has(url)?'bad':fresh(url)?'ok':''
-  const label=(stars.has(url)?'★ ':'')+a+(flag==='bad'?translate19(' · Doğrulanamadı'):flag==='ok'?translate19(' · Akış kontrol edildi'):'')+(b.includes(' / ')?translate19(' · Konum belirsiz'):'')
+  const flag=recentImage(url)?'pic24':bad.has(url)?'bad':fresh(url)?'ok':''
+  const label=(stars.has(url)?'★ ':'')+a+(flag==='pic24'?tr24(' · Görüntü var',' · Image only'):flag==='bad'?translate19(' · Doğrulanamadı'):flag==='ok'?translate19(' · Akış kontrol edildi'):'')+(b.includes(' / ')?translate19(' · Konum belirsiz'):'')
   if(tag.className!==flag)tag.className=flag
   if(tag.textContent!==label)tag.textContent=label
   if(changed&&btn.photo&&!btn.photo.dataset.requested){
@@ -689,56 +807,113 @@ orbit.onkeydown=e=>{
  const step={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,15],ArrowDown:[0,-15]}[e.key]
  if(step){e.preventDefault();rotateLogo(...step)}
 }
-let only=false,probe=null,watch,waitCheck
+let only=false,waitCheck
 function matches([a,b,u]){
  const area=$('district').value
  return (!recentOnly||historyRows.includes(u))&&(!favOnly||stars.has(u))&&(!area||area===a)&&clean(a+' '+b).includes(clean($('query').value))
 }
+const tr24=(tr,en)=>english?en:tr
+const photos=new Map(),issues=new Map(),lastGood=new Map(),jobs=new Set()
+let scanId=0,scanning=false
+const held24=new Map()
+function rememberImage(url){
+ seen.delete(url);bad.delete(url);photos.set(url,Date.now())
+}
+function recentImage(url){return photos.has(url)&&(Date.now()<held24.get(url)||Date.now()-photos.get(url)<180000)}
+function health(){
+ if(!$('health24'))return
+ const rows=(city==='istanbul'?ist:cameras).filter(matches)
+ const ok=rows.filter(r=>fresh(r[2])).length,pic=rows.filter(r=>recentImage(r[2])).length,off=rows.filter(r=>bad.has(r[2])).length
+ $('live24').textContent=ok
+ $('photo24').textContent=pic
+ $('failed24').textContent=off
+ $('unknown24').textContent=Math.max(0,rows.length-ok-pic-off)
+ $('source24').textContent=city==='izmir'?'İZUM · MJPEG':'İBB · HLS'
+ $('archive24').hidden=city!=='izmir'
+ $('scan24').textContent=scanning?tr24('Durdur','Stop'):tr24('Yayınları kontrol et','Check streams')
+ $('scan24').disabled=!rows.length&&!scanning
+ $('health24').classList.toggle('busy',scanning)
+ $('progress').hidden=!$('progress').textContent
+}
+function setNotice(msg){$('progress').textContent=msg;health()}
 function cancelCheck(){
- releaseProbe?.();releaseProbe=null;clearInterval(watch);clearTimeout(waitCheck)
- if(probe){discard(probe);probe=null}
- $('again').textContent=translate19('Yeniden kontrol et')
+ for(const [u,until] of held24)if(until===Infinity)held24.set(u,Date.now()+180000)
+ scanId++;scanning=false;clearTimeout(waitCheck)
+ for(const job of jobs)job.stop()
+ jobs.clear()
+ $('meter24').hidden=true
+ health()
 }
 function checkList(){
  cancelCheck()
- const list=(city==="istanbul"?ist:cameras).filter(row=>matches(row)&&(!recentOnly||historyRows.includes(row[2])))
- for(const item of list)seen.delete(item[2])
- showCams()
- let n=0
- function next(){
-  if(!only||viewer.open||$('wall').open||$('intro').open||document.hidden||n===list.length){
-   cancelCheck();$('progress').textContent=n+' / '+list.length+translate19(' kontrol edildi');return
+ const id=scanId,list=(city==='istanbul'?ist:cameras).filter(matches)
+ list.sort((a,b)=>Number(stars.has(b[2]))-Number(stars.has(a[2]))||(lastGood.get(b[2])||0)-(lastGood.get(a[2])||0))
+ let head=0,done=0
+ if(!list.length){showCams();setNotice(tr24('Filtrede kamera yok.','No cameras in this filter.'));return}
+ const limit=city==='izmir'&&!lite()?2:1
+ scanning=true
+ const meter=$('meter24');meter.max=list.length;meter.value=0;meter.hidden=false
+ function advance(){
+  if(id!==scanId)return
+  if(document.hidden||viewer.open||$('wall').open||$('intro').open){pauseCheck();return}
+  if(done===list.length){
+   cancelCheck();showCams(true)
+   setNotice(done+tr24(' kamera kontrol edildi · ',' cameras checked · ')+new Date().toLocaleTimeString('tr-TR')+(!list.some(r=>fresh(r[2]))?tr24(' · Canlı akış doğrulanamadı.',' · No live stream verified.'):''))
+   return
   }
-  const u=list[n++][2],img=probe=new Image(),start=Date.now()
-  $('progress').textContent=translate19('Kontrol ediliyor · ')+n+' / '+list.length
-  $('again').textContent=translate19('Kontrolü durdur')
-  function finish(ok){
-   if(img!==probe)return
-   cancelCheck()
-   if(ok){mark(u)}else{fault(u);seen.delete(u)}
-   showCams(true)
-   $('again').textContent=translate19('Kontrolü durdur')
-   waitCheck=setTimeout(next,300)
-  }
-  releaseProbe=city==='istanbul'?openStream(u,$('probeBox'),()=>finish(true),()=>finish(false),()=>finish(false)):monitor(img,u,()=>finish(true),()=>finish(false))
+  while(head<list.length&&jobs.size<limit)run(list[head++])
  }
- next()
+ function run(row){
+  const [,name,url,photo]=row
+  let cleanup=()=>{},ended=false
+  const job={stop(){ended=true;cleanup()}}
+  jobs.add(job)
+  function finish(state,why){
+   if(ended||id!==scanId)return
+   job.stop();jobs.delete(job);done++;meter.value=done
+   if(state!=='bad')held24.set(url,Infinity)
+   if(state==='live')mark(url)
+   else if(state==='image')rememberImage(url)
+   else fault(url,why)
+   showCams(true)
+   setNotice(done+' / '+list.length+' · '+name+' · '+(state==='live'?tr24('Akış alındı','Stream verified'):state==='image'?tr24('Yalnız görüntü','Image only'):tr24('Erişilemedi','Unavailable')))
+   setTimeout(advance,180)
+  }
+  if(city==='istanbul'){
+   cleanup=openStream(url,$('probeBox'),()=>finish('live'),()=>finish('bad'),()=>finish('bad'))
+   return
+  }
+  const img=new Image()
+  function backup(why){
+   if(ended)return
+   if(!photo){finish('bad',why);return}
+   cleanup()
+   const still=new Image(),deadline=setTimeout(()=>finish('bad',why),5500)
+   cleanup=()=>{clearTimeout(deadline);discard(still)}
+   still.referrerPolicy='no-referrer'
+   still.onload=()=>finish(still.naturalWidth>=160&&still.naturalHeight>=90?'image':'bad',why)
+   still.onerror=()=>finish('bad',why);still.src=photo
+  }
+  const off=monitor(img,url,()=>finish('live'),backup,()=>finish('image'))
+  cleanup=()=>{off();discard(img)}
+ }
+ setNotice(tr24('Kontrol başladı','Checking')+' · 0 / '+list.length);advance()
 }
 function pauseCheck(){
- cancelCheck()
- if(only)$('progress').textContent=translate19('Liste son kontrolün sonuçlarını gösteriyor.')
+ const active=scanning;cancelCheck()
+ if(active)setNotice(tr24('Kontrol durdu. Sonuçlar geçici olarak saklanır.','Check stopped. Results are temporary.'))
 }
+$('scan24').onclick=()=>scanning?pauseCheck():checkList()
 $('only').onclick=()=>{
- only=!only;pauseCheck()
- $('only').setAttribute('aria-pressed',String(only))
+ only=!only;pressed('only',only)
  $('only').textContent=only?translate19('Tüm kameraları göster'):translate19('Sadece çalışanlar')
- $('again').hidden=$('progress').hidden=!only
  $('findcam').hidden=only
- if(only)checkList();else showCams()
+ showCams()
+ if(only&&!scanning&&!filtered.length)checkList()
 }
-$('again').onclick=()=>{if($('again').textContent===translate19('Kontrolü durdur'))pauseCheck();else checkList()}
 let searchFrame=0
 function updateFilter(){
+ $('progress').textContent=''
  cancelAnimationFrame(searchFrame);pauseCheck();showCams()
  if(only)waitCheck=setTimeout(checkList,500)
 }
@@ -748,12 +923,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseCheck(
 
 setInterval(()=>{
  let changed=false
+ for(const u of photos.keys())if(!recentImage(u)){photos.delete(u);changed=true}
  for(const u of seen)if(!fresh(u)){seen.delete(u);changed=true}
  if(changed&&!viewer.open&&!$('wall').open)showCams(true)
 },5000)
 
 
 function chooseCity(key){
+ $('progress').textContent='';$('archive24').open=false
  cancelAnimationFrame(searchFrame)
  recentOnly=false;pressed('recent',false);favOnly=false;pressed('favs',false)
  pauseCheck()
@@ -904,7 +1081,7 @@ function buildWall(){
    if(city==='istanbul')stop=openStream(url,host,()=>{mark(url);watched(url);info.textContent=translate19('Yayın açık')},fail,()=>info.textContent=translate19('Oynata dokun'))
    else{
     const img=new Image();host.replaceChildren(img)
-    const off=monitor(img,url,()=>{mark(url);watched(url);info.textContent=translate19('Yayın açık')},fail,fail)
+    const off=monitor(img,url,()=>{mark(url);watched(url);info.textContent=translate19('Yayın açık')},fail,()=>{rememberImage(url);info.textContent=tr24('Görüntü var · Akış belirsiz','Image only · Stream unverified');img.onerror=fail})
     stop=()=>{off();discard(img)}
    }
   }
@@ -985,6 +1162,7 @@ for(const [button,other] of [['mapBtn','trafficBtn'],['trafficBtn','mapBtn']]){
 }
 $('mapClose').onclick=()=>$($('geo').hidden?'trafficBtn':'mapBtn').click()
 function pickTab(key){
+ $('progress').textContent=''
  cancelAnimationFrame(searchFrame)
  pauseCheck()
  recentOnly=key==='recent';favOnly=key==='favs'
@@ -992,6 +1170,27 @@ function pickTab(key){
  if(only)checkList();else showCams()
 }
 for(const id of ['recent','favs','all22'])$(id).onclick=()=>pickTab(id)
+$('archive24').ontoggle=()=>{
+ const a=$('archive24').querySelector('article')
+ if(!$('archive24').open||a.childElementCount)return
+ for(const [name,file] of [['Konak · Saat Kulesi','4420-current-webcam-Izmir'],['İzmir · Panorama','4005-current-webcam-Izmir'],['Çeşme · Marina','32773-current-webcam-Cesme']]){
+  const f=add(a,'figure',''),img=new Image();f.append(img);img.alt=name
+  img.onerror=()=>{img.remove();add(f,'small',tr24('Fotoğraf alınamadı','Image unavailable'))}
+  img.src='https://images.webcamgalore.com/'+file+'.jpg'
+  add(f,'figcaption',name)
+ }
+}
+window.addEventListener('offline',()=>{
+ pauseCheck()
+ if(viewer.open){stopCam();$('state').textContent=tr24('İnternet kesildi. Bağlantı bekleniyor…','Offline. Waiting for network…')}
+ if($('wall').open)endWall()
+})
+window.addEventListener('online',()=>{
+ if(document.hidden)return
+ if(viewer.open)play(current)
+ else if($('wall').open)buildWall()
+ else if(entered&&!$('intro').open){weather();pump()}
+})
 const param=new URLSearchParams(location.search)
 chooseCity(param.get('sehir')||read19('city','istanbul'))
 $('home').onclick=()=>{cancelAnimationFrame(searchFrame);pauseCheck();cancelAnimationFrame(drawLogo);drawLogo=0;drag=null;rx=ry=0;base=''
